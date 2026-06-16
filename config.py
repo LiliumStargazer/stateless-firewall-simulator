@@ -1,4 +1,8 @@
-WHITELIST = {"203.0.113.5", "203.0.113.6", "198.51.100.10"}
-LLM_SUBNET = {"203.0.113.0/24", "198.51.100.0/24"}
-LAN_INTERFACES = {"lan0", "lan1", "lan2"}
-WAN_INTERFACES = {"wan0"}
+from config_manager import load_config
+
+_data = load_config()
+
+WHITELIST = set(_data["whitelist"])
+LLM_SUBNET = set(_data["llm_subnet"])
+LAN_INTERFACES = set(_data["lan_interfaces"])
+WAN_INTERFACES = set(_data["wan_interfaces"])

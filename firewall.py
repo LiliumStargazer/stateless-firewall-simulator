@@ -34,7 +34,6 @@ def check_subnet(packet: Packet) -> bool:
 # SYN-ACK anomalo da host interno
 # DROP   in tutti gli altri casi // destinazione non appartiene a LLM_SUBNET
 
-
 def evaluate_outbound(packet: Packet) -> Evaluation:
     if not check_subnet(packet):
         return Evaluation.DROP
